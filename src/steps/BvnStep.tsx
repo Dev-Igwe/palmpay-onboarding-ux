@@ -110,7 +110,9 @@ export default function BvnStep({
     const cleanOtp = sanitizeDigits(otpCode, 6);
     if (cleanOtp.length !== 6) {
       setOtpError(
-        `Verification code must be 6 digits. You entered ${cleanOtp.length}.`
+        'Verification code must be 6 digits. You entered ' +
+          cleanOtp.length +
+          '.'
       );
       return;
     }
@@ -162,9 +164,11 @@ export default function BvnStep({
                   type="text"
                   inputMode="numeric"
                   autoComplete="one-time-code"
-                  className={`text-input mono-input ${
-                    otpError ? 'input-error' : ''
-                  }`}
+                  className={
+                    otpError
+                      ? 'text-input mono-input input-error'
+                      : 'text-input mono-input'
+                  }
                   placeholder="6 digit code"
                   value={otpCode}
                   onChange={handleOtpChange}
@@ -311,15 +315,117 @@ export default function BvnStep({
             inputMode="numeric"
             autoComplete="off"
             placeholder="11 digit BVN"
-            className={`text-input mono-input ${
-              showLengthError ? 'input-error' : ''
-            }`}
+            className={
+              showLengthError
+                ? 'text-input mono-input input-error'
+                : 'text-input mono-input'
+            }
             value={digits}
             onChange={handleInputChange}
             onPaste={handlePaste}
             onBlur={() => setTouched(true)}
             aria-invalid={showLengthError}
             aria-describedby={showLengthError ? 'bvn-error-msg' : undefined}
+          />
+
+          <div aria-live="polite">
+            {showLengthError && (
+              <p id="bvn-error-msg" className="field-error">
+                <span className="error-marker" aria-hidden="true">
+                  !
+                </span>
+                BVN must be 11 digits. You entered {digits.length}.
+              </p>
+            )}
+          </div>
+        </div>
+
+        {!showLinkedPanel && (
+          <button
+            type="submit"
+            className="btn btn-primary"
+            disabled={!isComplete}
+          >
+            Continue
+          </button>
+        )}
+      </form>
+
+      <div aria-live="polite">
+        {showLinkedPanel && (
+          <section
+            className="inline-alert-card alert-warn"
+            aria-label="BVN already linked recovery options"
+          >
+            <div className="alert-header">
+              <span className="alert-icon" aria-hidden="true">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+              </span>
+              <h3 className="alert-title">
+                This BVN is already linked to another account
+              </h3>
+            </div>
+
+            <p className="alert-body">
+              That usually means you opened an account before. You can recover
+              the old account, use a different BVN, or talk to support.
+            </p>
+
+            <div className="button-stack">
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => {
+                  setRecoveryMode(true);
+                  setRecovered(false);
+                  setOtpCode('');
+                  setOtpError('');
+                }}
+              >
+                Recover the existing account
+              </button>
+
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => {
+                  onUseDifferentBvn();
+                  setTouched(false);
+                }}
+              >
+                Use a different BVN
+              </button>
+
+              <a
+                href={WHATSAPP_SUPPORT_URL_BVN}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="support-link"
+                aria-label="Talk to support on WhatsApp about linked BVN (opens in new tab)"
+              >
+                Talk to support on WhatsApp
+              </a>
+            </div>
+          </section>
+        )}
+      </div>
+    </div>
+  );
+}
+```ribedby={showLengthError ? 'bvn-error-msg' : undefined}
           />
 
           <div aria-live="polite">
