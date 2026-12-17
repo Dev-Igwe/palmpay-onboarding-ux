@@ -1,4 +1,3 @@
-```react
 import React from 'react';
 import { Step } from '../types';
 
@@ -58,4 +57,3 @@ export default function Stepper({ currentStep }: StepperProps) {
     </nav>
   );
 }
-```
