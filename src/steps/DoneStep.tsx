@@ -1,4 +1,3 @@
-```react
 import React, { useState, useEffect, useRef } from 'react';
 
 interface DoneStepProps {
@@ -91,4 +90,3 @@ export default function DoneStep({
     </div>
   );
 }
-```
