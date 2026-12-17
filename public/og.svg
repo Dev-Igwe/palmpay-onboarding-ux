@@ -1,28 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#EEF0F4"/>
   <rect x="60" y="60" width="1080" height="510" rx="28" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
-
   <rect x="104" y="108" width="344" height="48" rx="24" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.5"/>
   <text x="276" y="139" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="1.2" fill="#4F46E5">UNOFFICIAL UX TEARDOWN</text>
-
   <text x="104" y="236" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="64" font-weight="700" fill="#111827">PalmPay onboarding</text>
   <text x="104" y="316" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="64" font-weight="700" fill="#4F46E5">teardown</text>
-
   <text x="104" y="374" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="26" fill="#4B5563">Unofficial concept redesign.</text>
   <text x="104" y="410" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="26" fill="#4B5563">3 failure modes found in 5 pilot sessions.</text>
-
   <rect x="104" y="462" width="264" height="54" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
   <circle cx="134" cy="489" r="7" fill="#92400E"/>
   <text x="152" y="497" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#92400E">BVN already linked</text>
-
   <rect x="388" y="462" width="332" height="54" rx="14" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2"/>
   <circle cx="418" cy="489" r="7" fill="#B91C1C"/>
   <text x="436" y="497" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#B91C1C">Face verification failed</text>
-
   <rect x="740" y="462" width="252" height="54" rx="14" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="2"/>
   <circle cx="770" cy="489" r="7" fill="#4F46E5"/>
   <text x="788" y="497" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#4F46E5">Name mismatch</text>
-
   <rect x="920" y="112" width="176" height="296" rx="26" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
   <rect x="942" y="140" width="132" height="16" rx="8" fill="#E5E7EB"/>
   <rect x="942" y="168" width="72" height="10" rx="5" fill="#EEF2FF"/>
