@@ -24,11 +24,12 @@ export default function DemoControls({
     return window.innerWidth < 520;
   });
 
+  const barClass = collapsed
+    ? 'demo-bar'
+    : 'demo-bar demo-bar-expanded';
+
   return (
-    <aside
-      className={collapsed ? 'demo-bar' : 'demo-bar demo-bar-expanded'}
-      aria-label="Prototype demo controls"
-    >
+    <aside className={barClass} aria-label="Prototype demo controls">
       <div className="demo-bar-header">
         <div className="demo-bar-label">
           <span className="demo-badge">Prototype demo controls</span>
@@ -39,7 +40,7 @@ export default function DemoControls({
           className="demo-collapse-btn"
           onClick={() => setCollapsed((prev) => !prev)}
           aria-expanded={!collapsed}
-          aria-controls="demo-scenarios-list"
+          aria-controls="demo-scenario-list"
         >
           {collapsed ? 'Show' : 'Hide'}
         </button>
@@ -47,7 +48,7 @@ export default function DemoControls({
 
       {!collapsed && (
         <div
-          id="demo-scenarios-list"
+          id="demo-scenario-list"
           className="demo-scenarios"
           role="group"
           aria-label="Test scenarios"
@@ -58,7 +59,9 @@ export default function DemoControls({
               <button
                 key={item.id}
                 type="button"
-                className={`demo-chip ${isActive ? 'demo-chip-active' : ''}`}
+                className={
+                  isActive ? 'demo-chip demo-chip-active' : 'demo-chip'
+                }
                 onClick={() => onSelectScenario(item.id)}
                 aria-pressed={isActive}
               >
