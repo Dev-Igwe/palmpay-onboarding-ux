@@ -1,4 +1,3 @@
-```react
 import React, { useState, useEffect, useRef } from 'react';
 import { VerificationState } from '../types';
 import { WHATSAPP_SUPPORT_URL_FACE } from '../constants';
@@ -251,11 +250,12 @@ export default function FaceStep({
       </ul>
 
       <div
-        className={`face-oval-stage ${
-          verification.lowLightToggle ? 'stage-dark' : ''
-        } ${isScanning ? 'stage-scanning' : ''} ${
-          phase === 'success' ? 'stage-success' : ''
-        }`}
+        className={
+          'face-oval-stage' +
+          (verification.lowLightToggle ? ' stage-dark' : '') +
+          (isScanning ? ' stage-scanning' : '') +
+          (phase === 'success' ? ' stage-success' : '')
+        }
       >
         <div className="face-oval-frame" aria-hidden="true">
           <svg
@@ -280,10 +280,12 @@ export default function FaceStep({
         {(isScanning || phase === 'success') && (
           <div className="scan-progress-track" aria-hidden="true">
             <div
-              className={`scan-progress-bar ${
-                phase === 'success' ? 'scan-progress-bar-success' : ''
-              }`}
-              style={{ transform: `scaleX(${scanProgress})` }}
+              className={
+                phase === 'success'
+                  ? 'scan-progress-bar scan-progress-bar-success'
+                  : 'scan-progress-bar'
+              }
+              style={{ transform: 'scaleX(' + scanProgress + ')' }}
             />
           </div>
         )}
@@ -294,7 +296,7 @@ export default function FaceStep({
           {phase === 'face' && 'Checking your face...'}
           {phase === 'altProcessing' && altMethodLabel}
           {phase === 'success' && 'Face verified'}
-          {phase === 'failed' && `Attempt ${displayAttempt} of 2`}
+          {phase === 'failed' && 'Attempt ' + displayAttempt + ' of 2'}
         </div>
       </div>
 
@@ -443,4 +445,3 @@ export default function FaceStep({
     </div>
   );
 }
-```
