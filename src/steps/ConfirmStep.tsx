@@ -1,4 +1,3 @@
-```react
 import React, { useState, useRef, useEffect } from 'react';
 import { BvnRecord, DetailsData } from '../types';
 
@@ -36,7 +35,7 @@ function getTodayDateString(): string {
   const year = now.getFullYear();
   const month = String(now.getMonth() + 1).padStart(2, '0');
   const day = String(now.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
+  return year + '-' + month + '-' + day;
 }
 
 export default function ConfirmStep({
@@ -200,9 +199,11 @@ export default function ConfirmStep({
             ref={firstNameRef}
             id="first-name-input"
             type="text"
-            className={`text-input ${
-              validationErrors.firstName ? 'input-error' : ''
-            }`}
+            className={
+              validationErrors.firstName
+                ? 'text-input input-error'
+                : 'text-input'
+            }
             value={details.firstName}
             onChange={(e) => {
               onChangeDetails({
@@ -248,7 +249,9 @@ export default function ConfirmStep({
             id="middle-name-input"
             type="text"
             disabled={details.noMiddleName}
-            className={`text-input ${showMismatchCard ? 'input-error' : ''}`}
+            className={
+              showMismatchCard ? 'text-input input-error' : 'text-input'
+            }
             value={details.middleName}
             onChange={(e) => {
               setShowMismatchCard(false);
@@ -353,9 +356,11 @@ export default function ConfirmStep({
             ref={lastNameRef}
             id="last-name-input"
             type="text"
-            className={`text-input ${
-              validationErrors.lastName ? 'input-error' : ''
-            }`}
+            className={
+              validationErrors.lastName
+                ? 'text-input input-error'
+                : 'text-input'
+            }
             value={details.lastName}
             onChange={(e) => {
               onChangeDetails({
@@ -403,9 +408,9 @@ export default function ConfirmStep({
             type="date"
             min="1900-01-01"
             max={todayIso}
-            className={`text-input ${
-              validationErrors.dob ? 'input-error' : ''
-            }`}
+            className={
+              validationErrors.dob ? 'text-input input-error' : 'text-input'
+            }
             value={details.dob}
             onChange={(e) => {
               onChangeDetails({
@@ -452,4 +457,3 @@ export default function ConfirmStep({
     </div>
   );
 }
-```
