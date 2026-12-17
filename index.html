@@ -1,90 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PalmPay onboarding UX teardown (concept redesign)</title>
-    <meta
-      name="description"
-      content="Unofficial UX teardown and concept redesign of PalmPay mobile onboarding, fixing BVN already linked dead ends, face verification failures, and name mismatches."
-    />
-    <meta name="theme-color" content="#EEF0F4" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#EEF0F4" />
+  <title>PalmPay onboarding UX teardown (concept redesign)</title>
+  <meta
+    name="description"
+    content="Unofficial UX teardown of PalmPay mobile wallet onboarding: BVN already linked recovery, face verification fallback after 2 failures, and field-specific name mismatch fixes from 5 pilot sessions."
+  />
+  <meta name="author" content="Nwaezeigwe Victor" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:title"
-      content="PalmPay onboarding UX teardown (concept redesign)"
-    />
-    <meta
-      property="og:description"
-      content="Unofficial UX teardown and concept redesign of PalmPay mobile onboarding, fixing BVN already linked dead ends, face verification failures, and name mismatches."
-    />
-    <meta
-      property="og:url"
-      content="https://dev-igwe.github.io/palmpay-onboarding-ux/"
-    />
-    <meta
-      property="og:image"
-      content="https://dev-igwe.github.io/palmpay-onboarding-ux/og.png"
-    />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="PalmPay onboarding UX teardown preview"
-    />
+  <meta property="og:title" content="PalmPay onboarding UX teardown (concept redesign)" />
+  <meta
+    property="og:description"
+    content="Unofficial concept redesign based on 5 pilot sessions addressing linked BVN recovery, face verification failures, and name mismatches."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dev-igwe.github.io/palmpay-onboarding-ux/" />
+  <meta property="og:image" content="https://dev-igwe.github.io/palmpay-onboarding-ux/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="PalmPay onboarding UX teardown preview" />
+  <meta property="og:site_name" content="PalmPay onboarding teardown" />
 
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="PalmPay onboarding UX teardown (concept redesign)"
-    />
-    <meta
-      name="twitter:description"
-      content="Unofficial UX teardown and concept redesign of PalmPay mobile onboarding, fixing BVN already linked dead ends, face verification failures, and name mismatches."
-    />
-    <meta
-      name="twitter:image"
-      content="https://dev-igwe.github.io/palmpay-onboarding-ux/og.png"
-    />
-    <meta
-      name="twitter:image:alt"
-      content="PalmPay onboarding UX teardown preview"
-    />
-  </head>
-  <body>
-    <div id="root"></div>
-    <noscript>
-      <div
-        style="
-          max-width: 440px;
-          margin: 24px auto;
-          padding: 20px;
-          background: #ffffff;
-          border: 1px solid #e5e7eb;
-          border-radius: 16px;
-          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-            Helvetica, Arial, sans-serif;
-          color: #111827;
-        "
-      >
-        <h1 style="font-size: 18px; margin: 0 0 8px">
-          PalmPay onboarding UX teardown (concept redesign)
-        </h1>
-        <p style="font-size: 14px; color: #4b5563; margin: 0 0 12px">
-          Unofficial UX teardown. Not affiliated with PalmPay. JavaScript is
-          required to run this interactive mobile onboarding prototype.
-        </p>
-        <ul style="font-size: 14px; padding-left: 18px; margin: 0">
-          <li>BVN already linked recovery path</li>
-          <li>Middle name mismatch resolution</li>
-          <li>Low-light and multi-attempt face verification fallbacks</li>
-        </ul>
-      </div>
-    </noscript>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PalmPay onboarding UX teardown (concept redesign)" />
+  <meta
+    name="twitter:description"
+    content="Unofficial concept redesign based on 5 pilot sessions addressing linked BVN recovery, face verification failures, and name mismatches."
+  />
+  <meta name="twitter:image" content="https://dev-igwe.github.io/palmpay-onboarding-ux/og.png" />
+  <meta name="twitter:image:alt" content="PalmPay onboarding UX teardown preview" />
+
+  <style>
+    .noscript-box {
+      max-width: 440px;
+      margin: 48px auto;
+      padding: 24px;
+      border: 1px solid #E5E7EB;
+      border-radius: 16px;
+      background: #FFFFFF;
+      color: #111827;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <noscript>
+    <div class="noscript-box">
+      <h1>JavaScript required</h1>
+      <p>This UX teardown prototype is an interactive React app. Enable JavaScript to run the 5 demo scenarios.</p>
+    </div>
+  </noscript>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
 </html>
