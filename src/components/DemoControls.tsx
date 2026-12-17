@@ -1,4 +1,3 @@
-```react
 import React, { useState } from 'react';
 import { Scenario } from '../types';
 
@@ -74,4 +73,3 @@ export default function DemoControls({
     </aside>
   );
 }
-```
